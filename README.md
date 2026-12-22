@@ -4,6 +4,10 @@
 
 LCOI is designed to extract orientation information about local crystalline order from microscopy images such as transmission electron microscopy (TEM). Specifically, the software is able to identify triangular, rectangular and hexagonal order within planar cross-sections of colloidal crystals. The orientation identification is based on mask fitting to the identified particles. The software, implemented as a MATLAB application, allows the user various tools including basic image processing, particles identification, mask creation and fitting, orientations analysis and strain measurements in the crystal. 
 
+# Version 1.0.1
+
+Version 1.0.1 corrects the analytical least-squares orientation calculation for hexagonal masks and the averaging of the hexagonal tip-distance parameter during mask refinement. See the [changelog](CHANGELOG.md) for details. The release also fixes row-count indexing for small sets of hexagonal, rectangular and triangular masks, and a triangular mask-center plotting error. The release also fixes the serial fallback for optional particle-center optimization and makes it respect the parallel computation switch. The rectangular and triangular orientation estimators are unchanged.
+
 # Statement of need
 
 Detection and analysis of the orientation of local crystalline order arises in different fields such as chemistry, materials science and condensed matter physics. In particular, such analysis is central for studying crystal melting, jamming, crystal twinning and crystal strains, among others. The standard tool used for such analysis is bond-orientational order parameter. It has various shortcomings, including high sensitivity to defects and lack of robustness to noise, where small location shifts can lead to abrupt jumps in the identified directionality. While some works focus on correcting the definition of the order parameter, we propose a different approach based on optimal fitting of a mask of a specific shape to the detected particles. Within this approach, the resulting directionality is continuous and robust to local noise. The accuracy in mask orientation detection is primarily limited by the accuracy of the particle location detection. 
@@ -56,4 +60,4 @@ For making adjustments to the code one may:
 - Make sure these files are located in the same directory or added to your MATLAB path.
 - Open the app using the MATLAB AppDesigner.
 
-The application was developed using the 2021b MATLAB version and might not be compatible with earlier versions. The application uses the Image Processing toolbox and the Parallel Computation toolbox. 
+The application was developed using the 2021b MATLAB version and might not be compatible with earlier versions. The application requires the Image Processing Toolbox. The Parallel Computing Toolbox enables parallel analysis. The optional particle-center optimization feature uses `fmincon` and requires the Optimization Toolbox but can now run serially without the Parallel Computing Toolbox. The v1.0.1 installer was packaged with MATLAB R2023a and lists Image Processing, Optimization and Parallel Computing Toolboxes among its product dependencies. The core analysis may also be launched from source (Option 2 or 3); compatibility of the new installer with earlier MATLAB releases has not been verified. 

@@ -424,10 +424,10 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
 
             indReturn=zeros(1,size(app.coorOfMasksHexa,1));
             if size(app.coorOfMasksHexa,1)>1
-                indChecked=zeros(length(app.coorOfMasksHexa),1);
-                indReturn=zeros(length(app.coorOfMasksHexa),1);
+                indChecked=zeros(size(app.coorOfMasksHexa,1),1);
+                indReturn=zeros(size(app.coorOfMasksHexa,1),1);
                 cut=app.hullHexa(2)*3/4;
-                for i=1:length(app.coorOfMasksHexa)
+                for i=1:size(app.coorOfMasksHexa,1)
                     if indChecked(i)==0
                         dist=app.coorOfMasksHexa(:,1:2)-app.coorOfMasksHexa(i,1:2);
                         dist=sqrt(dist(:,1).^2+dist(:,2).^2);
@@ -634,8 +634,8 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
 
             indReturn=[];
             if size(app.coorOfMasksRect,1)>1
-                indChecked=zeros(length(app.coorOfMasksRect),1);
-                indReturn=zeros(length(app.coorOfMasksRect),1);
+                indChecked=zeros(size(app.coorOfMasksRect,1),1);
+                indReturn=zeros(size(app.coorOfMasksRect,1),1);
                 cut=app.hullRect(2)/2;
                 for i=1:size(app.coorOfMasksRect,1)
                     if indChecked(i)==0
@@ -802,10 +802,10 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
 
             indReturn=[];
             if size(app.coorOfMasksTri,1)>1
-                indChecked=zeros(length(app.coorOfMasksTri),1);
-                indReturn=zeros(length(app.coorOfMasksTri),1);
+                indChecked=zeros(size(app.coorOfMasksTri,1),1);
+                indReturn=zeros(size(app.coorOfMasksTri,1),1);
                 cut=app.hullTri/(sqrt(3)*2);
-                for i=1:length(app.coorOfMasksTri)
+                for i=1:size(app.coorOfMasksTri,1)
                     if indChecked(i)==0
                         dist=app.coorOfMasksTri(:,1:2)-app.coorOfMasksTri(i,1:2);
                         dist=sqrt(dist(:,1).^2+dist(:,2).^2);
@@ -1507,8 +1507,15 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                     minEList=zeros(size(indPerCentTemp,1),1);
                     for i=1:size(indPerCentTemp,1)
                         p=[cent(indPerCentTemp(i,1),:);cent(indPerCentTemp(i,2),:);cent(indPerCentTemp(i,3),:);cent(indPerCentTemp(i,4),:);cent(indPerCentTemp(i,5),:);cent(indPerCentTemp(i,6),:)];
-                        arg=((a+2*c)/(2*sqrt(a^2+b^2))*(p(1,2)-p(4,2))+(p(6,2)-p(5,2)+p(2,2)-p(3,2))*cos(atan(b/a))+(-p(6,1)-p(5,1)+p(2,1)+p(3,1))*sin(atan(b/a)))/((a+2*c)/(2*sqrt(a^2+b^2))*(p(1,1)-p(4,1))+(p(6,2)+p(5,2)-p(2,2)-p(3,2))*sin(atan(b/a))+(p(6,1)-p(5,1)+p(2,1)-p(3,1))*cos(atan(b/a)));
-                        ang=atan(arg);
+                        beta = atan(b/a);
+                        rAB = sqrt(a^2+b^2);
+                        num = (a+2*c)/rAB*(p(1,2)-p(4,2)) ...
+                            + (p(6,2)-p(5,2)+p(2,2)-p(3,2))*cos(beta) ...
+                            + (p(6,1)+p(5,1)-p(2,1)-p(3,1))*sin(beta);
+                        den = (a+2*c)/rAB*(p(1,1)-p(4,1)) ...
+                            + (p(2,1)-p(3,1)-p(5,1)+p(6,1))*cos(beta) ...
+                            + (p(2,2)+p(3,2)-p(5,2)-p(6,2))*sin(beta);
+                        ang = atan2(num,den);
                         coor1=[mean(p(:,1)),mean(p(:,2)),ang];
                         minETry=enerHullHexa(app,coor1,cutoff,cent(indPerCentTemp(i,:),:),hu);
                         coorIniList1(i,:)=coor1;
@@ -1661,8 +1668,15 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                     minEList=zeros(size(indPerCentTemp2.Value,1),1);
                     parfor i=1:size(indPerCentTemp,1)
                         p=[cent.Value(indPerCentTemp2.Value(i,1),:);cent.Value(indPerCentTemp2.Value(i,2),:);cent.Value(indPerCentTemp2.Value(i,3),:);cent.Value(indPerCentTemp2.Value(i,4),:);cent.Value(indPerCentTemp2.Value(i,5),:);cent.Value(indPerCentTemp2.Value(i,6),:)];
-                        arg=((a+2*c)/(2*sqrt(a^2+b^2))*(p(1,2)-p(4,2))+(p(6,2)-p(5,2)+p(2,2)-p(3,2))*cos(atan(b/a))+(-p(6,1)-p(5,1)+p(2,1)+p(3,1))*sin(atan(b/a)))/((a+2*c)/(2*sqrt(a^2+b^2))*(p(1,1)-p(4,1))+(p(6,2)+p(5,2)-p(2,2)-p(3,2))*sin(atan(b/a))+(p(6,1)-p(5,1)+p(2,1)-p(3,1))*cos(atan(b/a)));
-                        ang=atan(arg);
+                        beta = atan(b/a);
+                        rAB = sqrt(a^2+b^2);
+                        num = (a+2*c)/rAB*(p(1,2)-p(4,2)) ...
+                            + (p(6,2)-p(5,2)+p(2,2)-p(3,2))*cos(beta) ...
+                            + (p(6,1)+p(5,1)-p(2,1)-p(3,1))*sin(beta);
+                        den = (a+2*c)/rAB*(p(1,1)-p(4,1)) ...
+                            + (p(2,1)-p(3,1)-p(5,1)+p(6,1))*cos(beta) ...
+                            + (p(2,2)+p(3,2)-p(5,2)-p(6,2))*sin(beta);
+                        ang = atan2(num,den);
                         coor1=[mean(p(:,1)),mean(p(:,2)),ang];
                         minETry=enerHullHexaExternal(coor1,cutoff,hu,cent.Value(indPerCentTemp2.Value(i,:),:));
                         coorIniList1(i,:)=coor1;
@@ -2156,7 +2170,7 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                 end
                 hold(app.UIAxes_3,'on')
                 if app.HexagonalboundaryCheckBox.Value==true && isempty(app.coorOfMasksHexa)==false
-                    for i=1:length(app.coorOfMasksHexa)
+                    for i=1:size(app.coorOfMasksHexa,1)
                         hexaMin=convertToHexa(app,app.hullHexa,app.coorOfMasksHexa(i,1:2),app.coorOfMasksHexa(i,3));
                         pgonMin = polyshape(hexaMin(:,1),hexaMin(:,2));
                         plot(app.UIAxes_3,pgonMin,'FaceColor','none','EdgeColor','b','LineWidth',2)
@@ -2168,7 +2182,7 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                 end
                 hold(app.UIAxes_3,'on')
                 if app.RectangularboundaryCheckBox.Value==true && isempty(app.coorOfMasksRect)==false
-                    for i=1:length(app.coorOfMasksRect)
+                    for i=1:size(app.coorOfMasksRect,1)
                         hexaMin=convertToRect(app,app.hullRect,app.coorOfMasksRect(i,1:2),app.coorOfMasksRect(i,3));
                         pgonMin = polyshape(hexaMin(:,1),hexaMin(:,2));
                         plot(app.UIAxes_3,pgonMin,'FaceColor','none','EdgeColor','b','LineWidth',2)
@@ -2180,7 +2194,7 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                 end
                 hold(app.UIAxes_3,'on')
                 if app.TriangularboundaryCheckBox.Value==true && isempty(app.coorOfMasksTri)==false
-                    for i=1:length(app.coorOfMasksTri)
+                    for i=1:size(app.coorOfMasksTri,1)
                         hexaMin=convertToTri(app,app.hullTri,app.coorOfMasksTri(i,1:2),app.coorOfMasksTri(i,3));
                         pgonMin = polyshape(hexaMin(:,1),hexaMin(:,2));
                         plot(app.UIAxes_3,pgonMin,'FaceColor','none','EdgeColor','b','LineWidth',2)
@@ -3286,13 +3300,26 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                 d4=sqrt((app.centers(indPerCentNoNan(:,5),1)-app.centers(indPerCentNoNan(:,3),1)).^2+(app.centers(indPerCentNoNan(:,5),2)-app.centers(indPerCentNoNan(:,3),2)).^2);
                 a=mean([d1;d2]);
                 b=mean([d3;d4]);
-                v1 = app.centers(indPerCentNoNan(:,2),:)- app.centers(indPerCentNoNan(:,6),:);
-                v2= app.centers(indPerCentNoNan(:,1),:)- app.centers(indPerCentNoNan(:,2),:);
-                d5 = norm(cross([v1,zeros(size(indPerCentNoNan,1),1)],[v2,zeros(size(indPerCentNoNan,1),1)])) / norm(v1);
-                v1 = app.centers(indPerCentNoNan(:,3),:)- app.centers(indPerCentNoNan(:,5),:);
-                v2= app.centers(indPerCentNoNan(:,4),:)- app.centers(indPerCentNoNan(:,3),:);
-                d6 = norm(cross([v1,zeros(size(indPerCentNoNan,1),1)],[v2,zeros(size(indPerCentNoNan,1),1)])) / norm(v1);
-                c=mean([d5;d6]);
+                N = size(indPerCentNoNan,1);
+                v1 = app.centers(indPerCentNoNan(:,2),:) ...
+                    - app.centers(indPerCentNoNan(:,6),:);
+                v2 = app.centers(indPerCentNoNan(:,1),:) ...
+                    - app.centers(indPerCentNoNan(:,2),:);
+                cross1 = cross( ...
+                    [v1,zeros(size(v1,1),1)], ...
+                    [v2,zeros(size(v2,1),1)], ...
+                    2);
+                d5 = vecnorm(cross1,2,2) ./ vecnorm(v1,2,2);
+                v1 = app.centers(indPerCentNoNan(:,3),:) ...
+                    - app.centers(indPerCentNoNan(:,5),:);
+                v2 = app.centers(indPerCentNoNan(:,4),:) ...
+                    - app.centers(indPerCentNoNan(:,3),:);
+                cross2 = cross( ...
+                    [v1,zeros(size(v1,1),1)], ...
+                    [v2,zeros(size(v2,1),1)], ...
+                    2);
+                d6 = vecnorm(cross2,2,2) ./ vecnorm(v1,2,2);
+                c = mean([d5;d6],'omitnan');
                 app.hullHexa=[a,b,c];
                 v=app.ParallelcomputationSwitch.Value;
                 v=convertCharsToStrings(v);
@@ -4628,6 +4655,13 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
             % pixels in a disk filter and allowing movement by 1/8 the
             % particle radius. Padding the array at the boundaries.
             if ~isempty(app.imageP)
+                if ~isempty(app.radii) && ...
+                        (exist('fmincon','file')==0 || ...
+                        ~license('test','Optimization_Toolbox'))
+                    errordlg(['Particle-center optimization requires the ' ...
+                        'Optimization Toolbox.'],'Missing toolbox');
+                    return
+                end
                 app.ReadyLamp.Color='red';
                 app.ReadyLabel.Text='Busy';
                 drawnow()
@@ -4655,7 +4689,9 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                         im = padarray(double(im),[filterSize,filterSize],0,'both');
                     end
                     options=optimoptions('fmincon','MaxFunctionEvaluations',10^6,'StepTolerance',10^(-4),'OptimalityTolerance',10^(-5),'MaxIterations',10^6);
-                    if  checkForToolbox(app,'parallel')==1
+                    if strcmp(app.ParallelcomputationSwitch.Value,'On') && ...
+                            checkForToolbox(app,'parallel')==1 && ...
+                            license('test','Distrib_Computing_Toolbox')
                         parpool('local', maxNumCompThreads);
                         cent=app.centers;
                         im=parallel.pool.Constant(im);
@@ -4665,7 +4701,8 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                             iniLocation=(coorIniLoc(:)-floor(coorIniLoc(:)))';
                             iniLocation=iniLocation+filterSize;
                             imCut=double(im.Value(floor(coorIniLoc(2)):floor(coorIniLoc(2))+2*filterSize,floor(coorIniLoc(1)):floor(coorIniLoc(1))+2*filterSize));
-                            [centShift,metVal]=fmincon(@filterOptimization,iniLocation,[],[],[],[],iniLocation-cut,iniLocation+cut,[],options,imCut,filt,halfFilt);
+                            objective = @(x) filterOptimization(x,imCut,filt,halfFilt);
+                            [centShift,metVal]=fmincon(objective,iniLocation,[],[],[],[],iniLocation-cut,iniLocation+cut,[],options);
                             cent(i,:)=cent(i,:)+centShift-iniLocation-1/2;
                             met(i,1)=-metVal;
                         end
@@ -4677,8 +4714,9 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
                             coorIniLoc=cent(i,:);
                             iniLocation=(coorIniLoc(:)-floor(coorIniLoc(:)))';
                             iniLocation=iniLocation+filterSize;
-                            imCut=double(im.Value(floor(coorIniLoc(2)):floor(coorIniLoc(2))+2*filterSize,floor(coorIniLoc(1)):floor(coorIniLoc(1))+2*filterSize));
-                            [centShift,metVal]=fmincon(@filterOptimization,iniLocation,[],[],[],[],iniLocation-cut,iniLocation+cut,[],options,imCut,filt,halfFilt);
+                            imCut=double(im(floor(coorIniLoc(2)):floor(coorIniLoc(2))+2*filterSize,floor(coorIniLoc(1)):floor(coorIniLoc(1))+2*filterSize));
+                            objective = @(x) filterOptimization(x,imCut,filt,halfFilt);
+                            [centShift,metVal]=fmincon(objective,iniLocation,[],[],[],[],iniLocation-cut,iniLocation+cut,[],options);
                             cent(i,:)=cent(i,:)+centShift-iniLocation-1/2;
                             met(i,1)=-metVal;
                         end
@@ -5022,7 +5060,7 @@ classdef LCOI_CrystalAnalysis_exported < matlab.apps.AppBase
             axis(app.UIAxes2,"image")
             hold(app.UIAxes2,'on')
             if isempty(app.coorOfMasksTri)==false
-                scatter(app.UIAxes2,app.coorOfMasksTri(:,1),app.coorOfMasksTri(:,2),int(round(mean(app.radii)/10)),rand(length(app.coorOfMasksTri(:,1)),3),'.')
+                scatter(app.UIAxes2,app.coorOfMasksTri(:,1), app.coorOfMasksTri(:,2),max(1,round(mean(app.radii)/10)),rand(size(app.coorOfMasksTri,1),3), '.')
             end
         end
 
