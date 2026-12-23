@@ -8,6 +8,12 @@ LCOI is designed to extract orientation information about local crystalline orde
 
 Version 1.0.1 corrects the analytical least-squares orientation calculation for hexagonal masks and the averaging of the hexagonal tip-distance parameter during mask refinement. See the [changelog](CHANGELOG.md) for details. The release also fixes row-count indexing for small sets of hexagonal, rectangular and triangular masks, and a triangular mask-center plotting error. The release also fixes the serial fallback for optional particle-center optimization and makes it respect the parallel computation switch. The rectangular and triangular orientation estimators are unchanged.
 
+## Auxiliary analysis tools
+
+The [auxiliary analysis folder](auxiliary_analysis/) contains standalone MATLAB tools for post-processing fitted masks exported by LCOI. The tools analyze CrB-type hexagonal mask geometry and twin rotations, and compare whole-grain and local boundary-side orientations in CsCl/BCC-like crystal cross-sections.
+
+See the [auxiliary analysis guide](auxiliary_analysis/README.md) for required export variables, analysis options and outputs.
+
 # Statement of need
 
 Detection and analysis of the orientation of local crystalline order arises in different fields such as chemistry, materials science and condensed matter physics. In particular, such analysis is central for studying crystal melting, jamming, crystal twinning and crystal strains, among others. The standard tool used for such analysis is bond-orientational order parameter. It has various shortcomings, including high sensitivity to defects and lack of robustness to noise, where small location shifts can lead to abrupt jumps in the identified directionality. While some works focus on correcting the definition of the order parameter, we propose a different approach based on optimal fitting of a mask of a specific shape to the detected particles. Within this approach, the resulting directionality is continuous and robust to local noise. The accuracy in mask orientation detection is primarily limited by the accuracy of the particle location detection. 
