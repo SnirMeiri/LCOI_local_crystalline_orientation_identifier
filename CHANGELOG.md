@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0
+
+### Added
+- Standalone CrB mask analysis for measuring local hexagonal geometry, head and edge angles, grain orientations and twin rotations, including spatially estimated orientation uncertainties.
+- Standalone CsCl/BCC grain and boundary analysis using nested and overlapping regions of interest.
+- Documentation describing input requirements, analysis workflows and outputs.
+
+The core LCOI application and MATLAB installer remain unchanged from v1.0.1.
+
 ## v1.0.1
 
 ### Fixed
