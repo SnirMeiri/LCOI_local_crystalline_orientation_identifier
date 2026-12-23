@@ -5,7 +5,7 @@ These two standalone MATLAB tools extend the post-processing of fitted masks exp
 | Tool | Purpose |
 | --- | --- |
 | [CrB mask analysis](analyze_CrB_masks.m) | Reconstruct local six-particle geometry, measure head and edge angles, estimate grain orientations and compare selected twin boundaries. |
-| [CsCl/BCC nested grain analysis](analyze_CsCl_masks.m) | Compare orientation and spatial variability across whole grains with the local orientations on either side of selected grain boundaries. |
+| [CsCl mask analysis](analyze_CsCl_masks.m) | Compare orientation and spatial variability across whole grains with the local orientations on either side of selected grain boundaries. |
 
 ## Requirements and common workflow
 
